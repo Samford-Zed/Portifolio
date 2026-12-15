@@ -1,8 +1,18 @@
 import React from "react";
-import { ExternalLink, Github, Monitor } from "lucide-react";
+import { Github, Monitor } from "lucide-react";
+
+type Project = {
+  title: string;
+  description: string;
+  image?: string;
+  technologies: string[];
+  githubLink?: string;
+  liveLink?: string;
+  category: string;
+};
 
 const Projects = () => {
-  const projects = [
+  const projects: Project[] = [
     {
       title: "E-Commerce Platform",
       description:
@@ -41,11 +51,32 @@ const Projects = () => {
       description:
         "A modern, responsive hospital management system for efficient patient care.",
       image:
-        "https://verge-ai.com/wp-content/uploads/2023/05/Ushering-in-a-New-Era-of-Healthcare.webp",
+        "https://heloix.com/uploads/products/seo/hospitalcore-multi-hospital-management-saas-cover-image-with-doctor.jpg",
       technologies: ["React", "TypeScript", "Tailwind CSS"],
       githubLink: "https://github.com/Samford-Zed/Hospital-Management-System",
       liveLink: "https://hospital-management-system-demo.netlify.app",
       category: "Frontend",
+    },
+    {
+      title: "DelalaX – Mobile Application",
+      description:
+        "A modern mobile application for discovering properties and connecting users with property-related services. Features a clean interface, property browsing, and user-friendly navigation with an orange-themed brand identity.",
+      image:
+        "https://mldi5dmmdvnt.i.optimole.com/cb:sOwt.3b410/w:1248/h:702/q:mauto/rt:fill/g:ce/f:best/https://www.cs-cart.com/blog/wp-content/uploads/how-to-start-an-online-marketplace.jpg",
+      technologies: ["Flutter", "Dart", "Figma"],
+      githubLink: "https://github.com/Samford-Zed/DelalaX",
+      liveLink: "https://delala-x.vercel.app/",
+      category: "Mobile Application",
+    },
+    {
+      title: "HuleSport – Sports Betting Platform",
+      description:
+        "A sports betting platform for football fixtures, betting markets, and odds, with Double Chance selections and a modern sportsbook dashboard. Green, yellow, and white branding with a responsive interface.",
+      image:
+        "https://a57.foxsports.com/statics.foxsports.com/www.foxsports.com/content/uploads/2026/04/1294/728/ebcf63c9-artboard-1apps.jpg?ve=1&tl=1",
+      technologies: ["Web Application", "Sports Betting", "Responsive UI"],
+      liveLink: "https://hulesport.com/",
+      category: "Web Application",
     },
   ];
 
@@ -64,11 +95,17 @@ const Projects = () => {
                 className='bg-white rounded-lg overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105 border border-gray-100'
               >
                 <div className='relative h-48 overflow-hidden'>
-                  <img
-                    src={project.image}
-                    alt={project.title}
-                    className='w-full h-full object-cover'
-                  />
+                  {project.image ? (
+                    <img
+                      src={project.image}
+                      alt={project.title}
+                      className='w-full h-full object-cover'
+                    />
+                  ) : (
+                    <div className='w-full h-full bg-gradient-to-br from-yellow-500 to-yellow-700 flex items-center justify-center'>
+                      <Monitor size={48} className='text-white opacity-80' />
+                    </div>
+                  )}
                   <div className='absolute top-4 left-4 bg-yellow-600 text-white px-3 py-1 rounded-full text-sm font-semibold'>
                     {project.category}
                   </div>
@@ -91,26 +128,32 @@ const Projects = () => {
                     ))}
                   </div>
 
-                  <div className='flex gap-4'>
-                    <a
-                      href={project.githubLink}
-                      target='_blank'
-                      rel='noopener noreferrer'
-                      className='flex items-center gap-2 text-gray-600 hover:text-yellow-600 transition-colors duration-200'
-                    >
-                      <Github size={16} />
-                      Code
-                    </a>
-                    <a
-                      href={project.liveLink}
-                      target='_blank'
-                      rel='noopener noreferrer'
-                      className='flex items-center gap-2 text-gray-600 hover:text-yellow-600 transition-colors duration-200'
-                    >
-                      <Monitor size={16} />
-                      Live Demo
-                    </a> 
-                  </div>
+                  {(project.githubLink || project.liveLink) && (
+                    <div className='flex gap-4'>
+                      {project.githubLink && (
+                        <a
+                          href={project.githubLink}
+                          target='_blank'
+                          rel='noopener noreferrer'
+                          className='flex items-center gap-2 text-gray-600 hover:text-yellow-600 transition-colors duration-200'
+                        >
+                          <Github size={16} />
+                          Code
+                        </a>
+                      )}
+                      {project.liveLink && (
+                        <a
+                          href={project.liveLink}
+                          target='_blank'
+                          rel='noopener noreferrer'
+                          className='flex items-center gap-2 text-gray-600 hover:text-yellow-600 transition-colors duration-200'
+                        >
+                          <Monitor size={16} />
+                          Live Demo
+                        </a>
+                      )}
+                    </div>
+                  )}
                 </div>
               </div>
             ))}
